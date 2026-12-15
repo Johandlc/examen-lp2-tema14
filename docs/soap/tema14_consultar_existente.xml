@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:s="http://soap.examen.itq.com/reservas-cancha">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <s:consultarReservaCanchaPorCodigo>
+         <codigo>CAN-0001</codigo>
+      </s:consultarReservaCanchaPorCodigo>
+   </soapenv:Body>
+</soapenv:Envelope>

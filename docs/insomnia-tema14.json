@@ -1,0 +1,442 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-15T15:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_examen",
+      "_type": "workspace",
+      "name": "Examen LP2 · Tema 14",
+      "scope": "collection",
+      "description": "REST + SOAP. Usuarios: admin/admin123 (ADMIN), operador/oper123 (OPERADOR)."
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_examen",
+      "name": "Base Environment",
+      "data": {
+        "base": "http://localhost:8081"
+      }
+    },
+    {
+      "_id": "fld_14",
+      "_type": "request_group",
+      "parentId": "wrk_examen",
+      "name": "Tema 14 · Reservas de cancha"
+    },
+    {
+      "_id": "req_018",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "00 Login (sesión) admin",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/auth/login",
+      "authentication": {},
+      "description": "Opcional: las demás peticiones usan Basic Auth.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+      }
+    },
+    {
+      "_id": "req_019",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "01 Listar reservas · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_020",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "02 Buscar por id 1 · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/1",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_021",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "03 Buscar id inexistente · 404",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/999",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_022",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "04 Crear reserva · 201 + Location",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CAN-0006\",\n  \"clienteNombre\": \"Johan Pillajo\",\n  \"telefono\": \"0991112233\",\n  \"fecha\": \"2026-12-21\",\n  \"hora\": 19,\n  \"estado\": \"RESERVADA\",\n  \"canchaId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_023",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "05 Crear inválida · 400 (Bean Validation)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CA-1\",\n  \"clienteNombre\": \"\",\n  \"telefono\": \"09912\",\n  \"fecha\": null,\n  \"hora\": 23,\n  \"estado\": \"PENDIENTE\",\n  \"canchaId\": null\n}"
+      }
+    },
+    {
+      "_id": "req_024",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "06 Crear choque de horario · 409 (regla)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "Cancha 1 ya tiene CAN-0001 RESERVADA el 2026-12-18 a las 18.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CAN-0007\",\n  \"clienteNombre\": \"Equipo Rival\",\n  \"telefono\": \"0998887766\",\n  \"fecha\": \"2026-12-18\",\n  \"hora\": 18,\n  \"estado\": \"RESERVADA\",\n  \"canchaId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_025",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "07 Crear código duplicado · 409",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CAN-0001\",\n  \"clienteNombre\": \"Johan Pillajo\",\n  \"telefono\": \"0991112233\",\n  \"fecha\": \"2026-12-22\",\n  \"hora\": 19,\n  \"estado\": \"RESERVADA\",\n  \"canchaId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_026",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "08 Editar reserva 1 · 200",
+      "method": "PUT",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/1",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CAN-0001\",\n  \"clienteNombre\": \"Pedro Quishpe\",\n  \"telefono\": \"0991234567\",\n  \"fecha\": \"2026-12-18\",\n  \"hora\": 19,\n  \"estado\": \"RESERVADA\",\n  \"canchaId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_027",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "09 Editar inexistente · 404",
+      "method": "PUT",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/999",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CAN-0006\",\n  \"clienteNombre\": \"Johan Pillajo\",\n  \"telefono\": \"0991112233\",\n  \"fecha\": \"2026-12-21\",\n  \"hora\": 19,\n  \"estado\": \"RESERVADA\",\n  \"canchaId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_028",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "10 Listar SIN autenticación · 401",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha",
+      "authentication": {},
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_029",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "11 Eliminar como OPERADOR · 403",
+      "method": "DELETE",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/1",
+      "authentication": {
+        "type": "basic",
+        "username": "operador",
+        "password": "oper123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_030",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "12 Eliminar como ADMIN · 204",
+      "method": "DELETE",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/6",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "Usa el id que devolvió la petición 04.",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_031",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "13 Canchas (select)",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/canchas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_032",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "14 SOAP WSDL",
+      "method": "GET",
+      "url": "{{ _.base }}/ws/reservas-cancha?wsdl",
+      "authentication": {},
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_033",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "15 SOAP consultarReservaCanchaPorCodigo · existe",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:s=\"http://soap.examen.itq.com/reservas-cancha\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <s:consultarReservaCanchaPorCodigo>\n         <codigo>CAN-0001</codigo>\n      </s:consultarReservaCanchaPorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>"
+      }
+    },
+    {
+      "_id": "req_034",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "16 SOAP consultarReservaCanchaPorCodigo · SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/reservas-cancha",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:s=\"http://soap.examen.itq.com/reservas-cancha\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <s:consultarReservaCanchaPorCodigo>\n         <codigo>CAN-9999</codigo>\n      </s:consultarReservaCanchaPorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>"
+      }
+    },
+    {
+      "_id": "req_x14_0",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "17 Disponibilidad del cancha · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/disponibilidad?canchaId=1&fecha=2026-12-18",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x14_1",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "18 Agenda del día · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/agenda?fecha=2026-12-18",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x14_2",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "19 PATCH cancelar · 200",
+      "method": "PATCH",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/2/cancelar",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x14_3",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "20 PATCH cancelar otra vez · 409 (ya CANCELADA)",
+      "method": "PATCH",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/2/cancelar",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x14_4",
+      "_type": "request",
+      "parentId": "fld_14",
+      "name": "21 Disponibilidad sin fecha · 400",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/reservas-cancha/disponibilidad?canchaId=1",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    }
+  ]
+}
