@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Tokens del DESIGN-2 (Nike · galería monocromo) -> Tema 14 · Reservas de cancha
+   ========================================================================== */
+@theme {
+  --font-sans: "Inter Variable", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-futura: "Jost", "Futura PT", Futura, ui-sans-serif, sans-serif;     /* sustituto de Nike Futura ND */
+  --font-aeonik: "DM Sans Variable", "Inter Variable", ui-sans-serif, sans-serif; /* sustituto de AeonikPro */
+
+  /* DESIGN-2 */
+  --color-obsidian: #111111;
+  --color-paper: #ffffff;
+  --color-concrete: #e5e5e5;
+  --color-mist: #f5f5f5;
+  --color-steel: #707072;
+  --color-faint: #9e9ea0;
+
+  /* DESIGN-3 */
+  --color-void: #030014;
+  --color-midnight: #060317;
+  --color-deepindigo: #10093a;
+  --color-lilac: #f4f0ff;
+  --color-pearl: #ffffff;
+  --color-ash: #a8a6b7;
+  --color-fog: #918ea0;
+  --color-slate3: #54525f;
+  --color-mercury: #cdccd0;
+  --color-dusk: #72707b;
+  --color-lavender: #9382ff;
+  --color-iris: #5046e4;
+  --color-blush: #e59cff;
+
+}
+
+html, body, #root { min-height: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+
+/* ---------- DESIGN-3 helpers ---------- */
+.theme-reflect {
+  font-feature-settings: "calt" 0, "cv10", "liga" 0, "ss01";
+  background: #030014;
+  color: #f4f0ff;
+}
+.rim   { box-shadow: rgba(255, 255, 255, 0.04) 0 0 24px 0 inset; }
+.rim-2 { box-shadow: rgba(255, 255, 255, 0.06) 0 0 24px 0 inset; }
+.glow-violet { box-shadow: rgba(164, 143, 255, 0.12) 0 -7px 11px 0 inset; }
+.text-cosmic {
+  background: linear-gradient(90.01deg, #e59cff 0.01%, #ba9cff 50.01%, #9cb2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.aurora-line {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(183,164,251,0) 0%, #b7a4fb 50%, rgba(133,98,255,0) 100%);
+}
+.theme-reflect input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); }
+
+/* ---------- DESIGN-2 helpers ---------- */
+.theme-gallery { background: #fff; color: #111; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
